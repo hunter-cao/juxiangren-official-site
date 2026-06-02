@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Humanreal Tech | Concepts</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: rgba(255, 255, 255, 0.08);
+      --panel-strong: rgba(255, 255, 255, 0.13);
+      --ink: #f5f1e8;
+      --muted: rgba(245, 241, 232, 0.68);
+      --line: rgba(255, 255, 255, 0.14);
+      --accent: #d6b47a;
+      --accent-2: #8fb8ff;
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(143, 184, 255, 0.2), transparent 28%),
+        radial-gradient(circle at 78% 10%, rgba(214, 180, 122, 0.22), transparent 26%),
+        linear-gradient(135deg, #0f1117 0%, #171a22 48%, #0b0c10 100%);
+      color: var(--ink);
+      font-family: "Avenir Next", "Noto Sans SC", "PingFang SC", sans-serif;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 56px 0;
+    }
+
+    .hero {
+      display: grid;
+      gap: 22px;
+      padding: 38px;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 8px);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(18px);
+    }
+
+    .logo {
+      width: 190px;
+      height: auto;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 0;
+      font-size: clamp(38px, 7vw, 82px);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .card {
+      position: relative;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      padding: 24px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      text-decoration: none;
+      transform: translateY(0);
+      transition: transform 260ms ease, border-color 260ms ease, background 260ms ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.76));
+      z-index: 1;
+    }
+
+    .card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+      transform: scale(1.02);
+      transition: transform 420ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(214, 180, 122, 0.54);
+      background: var(--panel-strong);
+    }
+
+    .card:hover img {
+      transform: scale(1.07);
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .card span {
+      display: inline-flex;
+      margin-bottom: 12px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 27px;
+      letter-spacing: -0.04em;
+    }
+
+    .card p {
+      margin: 0;
+      color: rgba(245, 241, 232, 0.76);
+      line-height: 1.65;
+    }
+
+    .note {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 850px) {
+      main {
+        width: min(100% - 26px, 620px);
+        padding: 26px 0;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <img class="logo" src="assets/logo-wordmark.png" alt="Humanreal Tech">
+      <p class="eyebrow">Confirmed website concepts</p>
+      <h1>巨象人官网三个确认版入口。</h1>
+      <p class="lead">这一个 GitHub Pages 工作区集中承载三个已确认的最新版本。每个版本共用同一套素材、语言切换和页面动效。</p>
+      <div class="grid">
+        <a class="card" href="concept-04-orbit-flagship.html">
+          <img src="assets/annika-cutout.png" alt="">
+          <div class="card-content">
+            <span>Concept 04</span>
+            <h2>Orbit Flagship</h2>
+            <p>深色旗舰叙事，强调产品结构、美学和量产能力。</p>
+          </div>
+        </a>
+        <a class="card" href="concept-05-light-bento.html">
+          <img src="assets/annika-hero.jpg" alt="">
+          <div class="card-content">
+            <span>Concept 05</span>
+            <h2>Light Bento</h2>
+            <p>浅色消费级产品表达，信息结构更轻、更适合快速展示。</p>
+          </div>
+        </a>
+        <a class="card" href="concept-06-engineering-studio.html">
+          <img src="assets/annika-expression.jpg" alt="">
+          <div class="card-content">
+            <span>Concept 06</span>
+            <h2>Engineering Studio</h2>
+            <p>工程能力展示路径，突出合作伙伴任务和交付系统。</p>
+          </div>
+        </a>
+      </div>
+      <p class="note">部署策略：一个 GitHub 仓库，一个 Pages 站点，三个页面入口。</p>
+    </section>
+  </main>
+</body>
+</html>
